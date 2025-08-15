@@ -1,0 +1,5 @@
+#Features
+
+1. Browse Movies
+2. Create Watchlist (s)
+3. Reccomendation

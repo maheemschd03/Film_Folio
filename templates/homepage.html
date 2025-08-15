@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FilmFolio</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            position: relative; /* Added for absolute positioning of app-title */
+        }
+        #app-title {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 2em;
+            font-weight: 700;
+            color: #5c67f2; /* A nice accent color */
+        }
+        .container {
+            max-width: 800px;
+            margin: 80px auto 40px auto; /* Adjusted margin-top */
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: #444;
+            text-align: center; /* Keep search h2 centered */
+        }
+        p {
+            line-height: 1.6;
+        }
+        form {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        input[type="text"] {
+            width: 60%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #5c67f2;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-left: 10px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #4a54e1;
+        }
+        .movie-info {
+            border: none;
+            padding: 20px;
+            margin-top: 20px;
+            display: flex;
+            align-items: flex-start;
+            background-color: #fafafa;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .movie-poster img {
+            max-width: 150px;
+            height: auto;
+            margin-right: 20px;
+            border-radius: 4px;
+        }
+        .movie-details {
+            flex: 1;
+        }
+        .movie-details h2 {
+            text-align: left;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div id="app-title">FilmFolio</div>
+    <div class="container">
+        <h2>Search for a Movie</h2>
+        <form method="POST">
+            <input type="text" name="movie_name" placeholder="Enter a movie title">
+            <button type="submit">Search</button>
+        </form>
+
+        {% if movies %}
+        {% for movie in movies %}
+        <div class="movie-info">
+            <div class="movie-poster">
+                <img src="{{ movie.Poster }}" alt="{{ movie.Title }} Poster">
+            </div>
+            <div class="movie-details">
+                <h2>{{ movie.Title }} ({{ movie.Year }})</h2>
+                <p><strong>Type:</strong> {{ movie.Type }}</p>
+            </div>
+        </div>
+        {% endfor %}
+        {% elif request.method == 'POST' %}
+        <p>No movies found.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
